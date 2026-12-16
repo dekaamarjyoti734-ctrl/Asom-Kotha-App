@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>অসম কথা | Asom Kotha — Amar Jyoti Deka</title>
+  <style>
+    :root { --bg: #fdfbf7; --surface: #ffffff; --text: #1e1b18; --muted: #6b635b; --primary: #8b1e24; --gold: #c8963e; --gold-light: #f6ebd4; --border: #e8dfd1; --shadow: 0 4px 14px rgba(30,27,24,0.06); --font-size: 17px; }
+    body.theme-night { --bg: #121212; --surface: #1e1e1e; --text: #eae6df; --muted: #a39c93; --primary: #d94e56; --gold: #e0b058; --gold-light: #2b2419; --border: #332e29; }
+    body.theme-sepia { --bg: #f4ecd8; --surface: #fbf5e6; --text: #3b2f23; --muted: #73614e; --primary: #8b1e24; --gold: #b8832c; --gold-light: #ebdcb9; --border: #dfd1b5; }
+    body.theme-royal { --bg: #191326; --surface: #241b35; --text: #f7f2e7; --muted: #bdb2cc; --primary: #e0a943; --gold: #f2c464; --gold-light: #35294d; --border: #3d3057; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 78px; transition: 0.3s; line-height: 1.65; }
+    .gamosa-strip { height: 6px; background: repeating-linear-gradient(90deg, #b81d24 0px, #b81d24 14px, #fff 14px, #fff 18px, #b81d24 18px, #b81d24 22px, #fff 22px, #fff 34px); }
+    .topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--gold)); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+    .brand-title { font-size: 17px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-btn { background: var(--gold-light); color: var(--text); border: 1px solid var(--gold); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .wallet-pill { background: linear-gradient(135deg, #c8963e, #a37222); color: #fff; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .profile-avatar { width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(#ea4335, #fbbc05, #34a853, #4285f4, #ea4335); padding: 2px; cursor: pointer; }
+    .profile-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); color: var(--primary); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .net-status { font-size: 11px; text-align: center; padding: 4px; background: var(--gold-light); color: var(--text); border-bottom: 1px solid var(--border); }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .hero-cover { background: linear-gradient(145deg, #5c1116, #8b1e24 60%, #a87625); color: #fff; border-radius: 18px; padding: 20px; border: 2px solid var(--gold); box-shadow: 0 10px 25px rgba(139,30,36,0.25); margin-bottom: 16px; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px; margin-bottom: 8px; }
+    .hero-cover h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; color: #ffdf9e; }
+    .hero-cover p { font-size: 13px; opacity: 0.92; margin-bottom: 14px; }
+    .hero-author { font-size: 12px; color: #ffd27d; font-weight: 600; margin-bottom: 14px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold { background: linear-gradient(135deg, #f2c464, #c8963e); color: #261704; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .btn-outline-light { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.5); padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .notice-box { border-left: 4px solid var(--primary); background: var(--gold-light); }
+    .card-label { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .section-title { font-size: 17px; font-weight: 800; margin: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .cat-icon { font-size: 24px; }
+    .cat-name { font-size: 14px; font-weight: 700; }
+    .cat-count { font-size: 11px; color: var(--muted); }
+    .story-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); cursor: pointer; }
+    .story-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .tag { background: var(--gold-light); color: var(--primary); padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+    .tag-vip { background: #3b2454; color: #f5c96b; }
+    .story-title { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+    .story-excerpt { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .story-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); }
+    #reader-view { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 100; overflow-y: auto; padding-bottom: 40px; }
+    .progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: var(--border); z-index: 120; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--gold)); }
+    .reader-header { position: sticky; top: 4px; background: var(--surface); padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 110; }
+    .icon-btn { background: var(--gold-light); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tts-bar { background: var(--gold-light); border-bottom: 1px solid var(--border); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .story-body { max-width: 680px; margin: 0 auto; padding: 18px 16px; font-size: var(--font-size); }
+    .para-block { padding: 8px 10px; border-radius: 10px; margin-bottom: 12px; transition: 0.3s; }
+    .para-active { background: var(--gold-light); border-left: 3px solid var(--gold); }
+    .para-en { color: var(--muted); font-size: 0.92em; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .child-art { width: 100%; border-radius: 14px; margin: 12px 0; background: linear-gradient(135deg, #ffecd2, #fcb69f); padding: 18px; text-align: center; border: 2px solid var(--gold); color: #2b1d0e; }
+    .quiz-box { background: var(--gold-light); border: 1px solid var(--gold); border-radius: 14px; padding: 14px; margin-top: 18px; }
+    .quiz-opt { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; margin-top: 8px; font-size: 14px; cursor: pointer; color: var(--text); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700; gap: 3px; cursor: pointer; flex: 1; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span.ico { font-size: 20px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--surface); color: var(--text); width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 18px; border: 1px solid var(--gold); }
+    input, textarea, select { width: 100%; padding: 10px; margin: 6px 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    .cert-card { border: 4px double var(--gold); background: #fffdf7; color: #2b1d0e; padding: 20px; text-align: center; border-radius: 12px; margin: 12px 0; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+  </style>
+</head>
+<body>
+<div class="gamosa-strip"></div>
+<header class="topbar">
+  <div class="brand" onclick="switchTab('home')">
+    <div class="brand-logo">অ</div>
+    <div>
+      <div class="brand-title" data-i18n="appName">অসম কথা</div>
+      <div class="brand-sub" data-i18n="appSub">অমৰ জ্যোতি ডেকা (সোণ)</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="lang-btn" onclick="toggleGlobalLang()" id="langBtn">English</button>
+    <div class="wallet-pill" onclick="switchTab('rewards')"><span>₹</span><span id="topWallet">0</span></div>
+    <div class="profile-avatar" onclick="openProfileModal()"><div class="profile-inner">অ</div></div>
+  </div>
+</header>
+<div class="net-status" id="netStatus">🟢 অনলাইন সংযোগ সক্ৰিয় (অফলাইন কিতাপ চেভ আছে)</div>
+<div id="updateAlertBanner" style="display:none; background:#8b1e24; color:#fff; padding:10px 14px; text-align:center; font-size:13px; font-weight:700;">
+  🚀 নতুন আপডেট (<span id="remoteVerNum"></span>) আহিছে! নতুন সুবিধা পাবলৈ এপটো আপডেট কৰক।
+</div>
+<main class="container">
+  <section id="tab-home" class="tab-page active">
+    <div class="hero-cover">
+      <span class="hero-badge" data-i18n="heroBadge">📖 অফলাইন + অনলাইন ৰাজকীয় সংকলন</span>
+      <h1 data-i18n="heroTitle">অসম কথা — হৃদয়ৰ গল্প</h1>
+      <p data-i18n="heroDesc">আৱেগিক, ৰোমাণ্টিক, নীতিশিক্ষামূলক, বাস্তৱধৰ্মী আৰু শিশুৰ ছবিসহ সাধুৰ এক অনন্য ভাণ্ডাৰ।</p>
+      <div class="hero-author" data-i18n="heroAuthor">✍️ মুখ্য স্ৰষ্টা: অমৰ জ্যোতি ডেকা (সোণ), ছিপাঝাৰ, অসম</div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="switchTab('library')" data-i18n="openBookBtn">পঢ়া আৰম্ভ কৰক →</button>
+        <button class="btn-outline-light" id="continueBtn" onclick="continueLastStory()" style="display:none;" data-i18n="continueBtn">আগৰ গল্প পঢ়ক</button>
+      </div>
+    </div>
+    <div class="card notice-box">
+      <div class="card-label"><span data-i18n="authorNoticeLbl">📢 লেখকৰ বিশেষ বাৰ্তা</span><span>☁️ Live Sync</span></div>
+      <div id="authorNoticeText" style="font-size:14px; font-weight:600;"></div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span data-i18n="quoteLbl">✨ দিনটোৰ বিশেষ উক্তি</span><button class="icon-btn" style="padding:2px 8px; font-size:11px;" onclick="shareQuote()">Share</button></div>
+      <p id="dailyQuoteText" style="font-size:14px; font-style:italic;"></p>
+    </div>
+    <div class="section-title"><span data-i18n="catHeader">গল্পৰ শিতানসমূহ</span></div>
+    <div class="cat-grid" id="categoryGrid"></div>
+    <div class="card" style="border: 1px solid var(--gold);">
+      <div class="card-label"><span>✍️ অতিথি লেখকৰ সুযোগ (Guest Writer Pass)</span></div>
+      <p id="guestStatusText" style="font-size:13px; margin-bottom:10px;"></p>
+      <button class="btn-gold" id="openGuestWriteBtn" style="display:none; width:100%;" onclick="openGuestWriterModal()" data-i18n="writeNowBtn">নিজৰ গল্প লিখক</button>
+    </div>
+  </section>
+  <section id="tab-library" class="tab-page">
+    <div class="section-title"><span id="libraryHeading" data-i18n="allStories">সকলো গল্প</span><button class="icon-btn" onclick="filterCategory('ALL')" data-i18n="showAll">সকলো চাওক</button></div>
+    <div id="storyList"></div>
+  </section>
+  <section id="tab-rewards" class="tab-page">
+    <div class="hero-cover" style="padding:16px;">
+      <span class="hero-badge">🏆 Read-to-Earn Reward Wallet</span>
+      <h1 style="font-size:28px;">₹ <span id="walletRupee">0</span> <span style="font-size:14px; font-weight:500;">(<span id="walletCoins">0</span> Coins)</span></h1>
+      <p style="font-size:12px; margin-bottom:6px;" data-i18n="walletRule">₹ ৫০০ লৈকে ৰিৱাৰ্ড অৰ্জন কৰক! অৰ্জিত মূল্য এপৰ ভিতৰৰ ভাৰ্চুৱেল কইন/পইচা হিচাপে জমা হ’ব, যাৰ দ্বাৰা আপুনি ১০টা গোপন VIP লেভেল, ৰাজকীয় থীম আৰু অতিথি লেখকৰ দিন আনলক কৰিব পাৰিব।</p>
+      <div style="font-size:13px; font-weight:700; color:#ffdf9e;">📖 <span data-i18n="readCountLbl">পঢ়া গল্প:</span> <span id="readCount">0</span></div>
+    </div>
+    <div class="card"><div class="card-label"><span>⏳ অতিথি লেখকৰ সময়সীমা (Guest Writer Pass)</span></div><div id="guestPassDetail" style="font-size:13px;"></div></div>
+    <div class="section-title"><span data-i18n="vipTitle">👑 ১০টা গোপন VIP স্তৰ (Secret VIP Levels)</span></div>
+    <div id="vipLevelsList"></div>
+    <div class="section-title"><span data-i18n="certTitle">📜 ডিজিটেল পাঠক প্ৰমাণপত্ৰ</span></div>
+    <div class="card"><div id="certificateSection"></div></div>
+  </section>
+  <section id="tab-bookmarks" class="tab-page">
+    <div class="section-title"><span data-i18n="savedStories">🔖 সংৰক্ষিত গল্পসমূহ (Bookmarks)</span></div>
+    <div id="bookmarkList"></div>
+  </section>
+</main>
+<div id="reader-view">
+  <div class="progress-track"><div class="progress-fill" id="readProgress"></div></div>
+  <div class="reader-header">
+    <button class="icon-btn" onclick="closeReader()">← <span data-i18n="back">উভতি যাওক</span></button>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="icon-btn" onclick="toggleBilingual()" id="biBtn">অ+EN</button>
+      <button class="icon-btn" onclick="changeFontSize(-1)">A-</button>
+      <button class="icon-btn" onclick="changeFontSize(1)">A+</button>
+      <button class="icon-btn" onclick="cycleTheme()">🎨</button>
+      <button class="icon-btn" onclick="toggleBookmarkCurrent()" id="bmBtn">🔖</button>
+    </div>
+  </div>
+  <div class="tts-bar">
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button class="btn-gold" style="padding:6px 12px; font-size:13px;" onclick="toggleSpeech()" id="ttsPlayBtn">🔊 শুনক / Listen</button>
+      <button class="icon-btn" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+    <select id="ttsSpeed" style="margin:0; padding:4px 8px; width:auto; font-size:12px;">
+      <option value="0.8">Slow (লাহে লাহে)</option>
+      <option value="1.0" selected>Normal (স্বাভাৱিক)</option>
+    </select>
+  </div>
+  <div class="story-body" id="readerContent"></div>
+</div>
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>👤 স্ৰষ্টাৰ পৰিচয় (Author Profile)</h3>
+      <button class="icon-btn" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="card" style="background:var(--gold-light);">
+      <p style="font-weight:800; font-size:16px; color:var(--primary);">অমৰ জ্যোতি ডেকা (সোণ)</p>
+      <p style="font-size:13px;">📍 ছিপাঝাৰ, দৰং, অসম</p>
+      <p style="font-size:12px; margin-top:6px;">এই এপটোৰ ১০০% স্বত্বাধিকাৰ আৰু প্ৰশাসনিক নিয়ন্ত্ৰণ কেৱল অমৰ জ্যোতি ডেকাৰ হাতত সংৰক্ষিত।</p>
+    </div>
+    <div id="pinGate">
+      <label style="font-size:13px; font-weight:700;">🔐 Creator Settings খুলিবলৈ PIN দিয়ক (Default: 2005):</label>
+      <input type="password" id="creatorPinInput" placeholder="PIN লিখক..." />
+      <button class="btn-gold" style="width:100%;" onclick="verifyCreatorPin()">Creator Settings খোলক</button>
+    </div>
+    <div id="creatorPanel" style="display:none; margin-top:12px;">
+      <hr style="margin:12px 0; border-color:var(--border);" />
+      <h4 style="color:var(--primary); margin-bottom:8px;">⚙️ Live Cloud Admin Controls</h4>
+      <label style="font-size:12px; font-weight:700;">📢 লাইভ লেখকৰ বাৰ্তা:</label>
+      <input type="text" id="adminNoticeInput" placeholder="নতুন জাননী লিখক..." />
+      <button class="icon-btn" style="width:100%; margin-bottom:12px;" onclick="saveLiveNotice()">☁️ লাইভ বাৰ্তা পব্লিছ কৰক</button>
+      <label style="font-size:12px; font-weight:700;">🔄 এপ ভাৰ্চন আপডেট নম্বৰ:</label>
+      <input type="text" id="adminVersionInput" value="1.0" />
+      <button class="icon-btn" style="width:100%; margin-bottom:12px;" onclick="saveAppVersion()">☁️ ভাৰ্চন আপডেট পঠিয়াওক</button>
+      <h4 style="margin:10px 0 6px;">✍️ নতুন গল্প পব্লিছ কৰক</h4>
+      <select id="newCat">
+        <option value="Emotional">আৱেগিক (Emotional)</option>
+        <option value="Romantic">ৰোমাণ্টিক (Romantic)</option>
+        <option value="Moral">নীতিশিক্ষামূলক (Moral)</option>
+        <option value="Realistic">বাস্তৱধৰ্মী (Realistic)</option>
+        <option value="Motivational">প্ৰেৰণাদায়ক (Motivational)</option>
+        <option value="Child">শিশু শিতান (Child Section)</option>
+        <option value="VIP">VIP গোপন গল্প (VIP Exclusive)</option>
+      </select>
+      <input type="text" id="newTitleAs" placeholder="গল্পৰ নাম (অসমীয়া)" />
+      <input type="text" id="newTitleEn" placeholder="Story Title (English)" />
+      <textarea id="newBodyAs" rows="4" placeholder="অসমীয়া গল্প লিখক..."></textarea>
+      <textarea id="newBodyEn" rows="4" placeholder="Write English translation..."></textarea>
+      <button class="btn-gold" style="width:100%;" onclick="addCreatorStory()">☁️ সকলোৰে বাবে গল্প পব্লিছ কৰক</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="guestModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>✍️ অতিথি লেখক (Guest Writer)</h3>
+      <button class="icon-btn" onclick="closeModal('guestModal')">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">আপোনাৰ গল্পটো "পাঠকৰ কলম" শিতানত সকলোৱে পঢ়িব পাৰিব।</p>
+    <input type="text" id="guestAuthorName" placeholder="আপোনাৰ নাম লিখক..." />
+    <input type="text" id="guestStoryTitle" placeholder="গল্প বা কবিতাৰ শিৰোনাম..." />
+    <textarea id="guestStoryBody" rows="5" placeholder="আপোনাৰ লেখা ইয়াত লিখক..."></textarea>
+    <button class="btn-gold" style="width:100%;" onclick="submitGuestStory()">☁️ লেখা জমা দিয়ক</button>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span><span data-i18n="navHome">হোম</span></button>
+  <button class="nav-item" id="nav-library" onclick="switchTab('library')"><span class="ico">📚</span><span data-i18n="navLib">গল্পসমূহ</span></button>
+  <button class="nav-item" id="nav-rewards" onclick="switchTab('rewards')"><span class="ico">🏆</span><span data-i18n="navRew">পুৰস্কাৰ</span></button>
+  <button class="nav-item" id="nav-bookmarks" onclick="switchTab('bookmarks')"><span class="ico">🔖</span><span data-i18n="navSaved">বুকমাৰ্ক</span></button>
+  </nav>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCSKhuzRTSN7fP4oXIo2SU1YLRkZTLqa_g",
+    authDomain: "asom-kotha-283fe.firebaseapp.com",
+    databaseURL: "https://asom-kotha-283fe-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "asom-kotha-283fe",
+    storageBucket: "asom-kotha-283fe.firebasestorage.app",
+    messagingSenderId: "842123573862",
+    appId: "1:842123573862:web:deb33bc1c79f74518146a7",
+    measurementId: "G-61RPV8PLJR"
+  };
+
+  const LOCAL_APP_VERSION = "1.0";
+  let db = null, firebaseReady = false;
+  try {
+    if (typeof firebase !== "undefined") {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+      firebaseReady = true;
+    }
+  } catch (e) {}
+
+  const I18N = {
+    as: {
+      appName: "অসম কথা", appSub: "অমৰ জ্যোতি ডেকা (সোণ)",
+      heroBadge: "📖 অফলাইন + অনলাইন ৰাজকীয় সংকলন", heroTitle: "অসম কথা — হৃদয়ৰ গল্প",
+      heroDesc: "আৱেগিক, ৰোমাণ্টিক, নীতিশিক্ষামূলক, বাস্তৱধৰ্মী আৰু শিশুৰ ছবিসহ সাধুৰ এক অনন্য ভাণ্ডাৰ।",
+      heroAuthor: "✍️ মুখ্য স্ৰষ্টা: অমৰ জ্যোতি ডেকা (সোণ), ছিপাঝাৰ, অসম",
+      openBookBtn: "পঢ়া আৰম্ভ কৰক →", continueBtn: "আগৰ গল্প পঢ়ক",
+      authorNoticeLbl: "📢 লেখকৰ বিশেষ বাৰ্তা", quoteLbl: "✨ দিনটোৰ বিশেষ উক্তি",
+      catHeader: "গল্পৰ শিতানসমূহ", writeNowBtn: "নিজৰ গল্প লিখক",
+      allStories: "সকলো গল্প", showAll: "সকলো চাওক",
+      walletRule: "₹ ৫০০ লৈকে ৰিৱাৰ্ড অৰ্জন কৰক! অৰ্জিত মূল্য এপৰ ভিতৰৰ ভাৰ্চুৱেল কইন/পইচা হিচাপে জমা হ’ব, যাৰ দ্বাৰা আপুনি ১০টা গোপন VIP লেভেল, ৰাজকীয় থীম আৰু অতিথি লেখকৰ দিন আনলক কৰিব পাৰিব।",
+      readCountLbl: "পঢ়া গল্প:", vipTitle: "👑 ১০টা গোপন VIP স্তৰ (Secret VIP Levels)",
+      certTitle: "📜 ডিজিটেল পাঠক প্ৰমাণপত্ৰ", savedStories: "🔖 সংৰক্ষিত গল্পসমূহ (Bookmarks)",
+      back: "উভতি যাওক", navHome: "হোম", navLib: "গল্পসমূহ", navRew: "পুৰস্কাৰ", navSaved: "বুকমাৰ্ক"
+    },
+    en: {
+      appName: "Asom Kotha", appSub: "Amar Jyoti Deka (Xoun)",
+      heroBadge: "📖 Offline + Online Royal Anthology", heroTitle: "Asom Kotha — Stories of Heart",
+      heroDesc: "A timeless collection of Emotional, Romantic, Moral, Realistic & Illustrated Children's Stories.",
+      heroAuthor: "✍️ Creator: Amar Jyoti Deka (Xoun), Sipajhar, Assam",
+      openBookBtn: "Start Reading →", continueBtn: "Continue Reading",
+      authorNoticeLbl: "📢 Author's Live Announcement", quoteLbl: "✨ Quote of the Day",
+      catHeader: "Story Categories", writeNowBtn: "Write Your Story",
+      allStories: "All Stories", showAll: "Show All",
+      walletRule: "Earn up to ₹500 Rewards! Earned value is credited as In-App Virtual Coins/Points to unlock 10 Secret VIP Levels, Royal Themes, and Guest Writer days.",
+      readCountLbl: "Stories Read:", vipTitle: "👑 10 Secret VIP Levels",
+      certTitle: "📜 Digital Reader Certificate", savedStories: "🔖 Saved Stories (Bookmarks)",
+      back: "Back", navHome: "Home", navLib: "Library", navRew: "Rewards", navSaved: "Saved"
+    }
+  };
+
+  const CATEGORIES = [
+    { id: "Emotional", as: "আৱেগিক", en: "Emotional", icon: "❤️" },
+    { id: "Romantic", as: "ৰোমাণ্টিক", en: "Romantic", icon: "🌹" },
+    { id: "Moral", as: "নীতিশিক্ষামূলক", en: "Moral", icon: "📖" },
+    { id: "Realistic", as: "বাস্তৱধৰ্মী", en: "Realistic", icon: "🌍" },
+    { id: "Motivational", as: "প্ৰেৰণাদায়ক", en: "Motivational", icon: "🔥" },
+    { id: "Child", as: "শিশু শিতান", en: "Child Section", icon: "🧸" },
+    { id: "Readers", as: "পাঠকৰ কলম", en: "Readers' Corner", icon: "✍️" },
+    { id: "VIP", as: "VIP গোপন গল্প", en: "VIP Exclusive", icon: "👑" }
+  ];
+
+  const QUOTES = [
+    { as: "সপোন সেইটো নহয় যিটো আমি টোপনিত দেখোঁ, সপোন সেইটোহে যিটোৱে আমাক শুবলৈ নিদিয়ে।", en: "Dream is not what you see in sleep, dream is something which doesn't let you sleep." },
+    { as: "কিতাপ হৈছে মানুহৰ আটাইতকৈ বিশ্বাসী বন্ধু, যিয়ে কেতিয়াও অকলশৰীয়া হ’বলৈ নিদিয়ে।", en: "A book is a human's most loyal friend that never leaves you alone." },
+    { as: "কঠোৰ পৰিশ্ৰম আৰু ধৈৰ্য্যই এদিন সকলো অসম্ভৱক সম্ভৱ কৰি তোলে।", en: "Hard work and patience one day turn every impossible into possible." }
+  ];
+
+  const DEFAULT_STORIES = [
+    {
+      id: "s1", category: "Emotional", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "দেউতাৰ পুৰণি চাইকেলখন", titleEn: "Father's Old Bicycle",
+      vipLevelReq: 0, likes: 42, comments: [{ user: "ৰূপম", text: "পঢ়ি চকুপানী ওলাই গ’ল।" }],
+      vocab: ["স্নেহ (Affection) — মৰম", "ত্যাগ (Sacrifice) — আনৰ সুখৰ বাবে নিজৰ সুখ এৰা"],
+      paragraphs: [
+        { as: "গাঁৱৰ কেঁচা আলিবাটটোৰে পুৱাৰ কুঁৱলী ফালি দেউতাই যেতিয়া পুৰণি চাইকেলখন চলাই গৈছিল, তেতিয়া চাইকেলৰ টিলিঙাৰ শব্দটোৱেই আছিল আমাৰ ঘৰখনৰ আশা। দেউতাৰ জীৰ্ণ চোলাটোত লাগি থকা ঘামৰ গোন্ধত লুকাই আছিল মোৰ ভৱিষ্যতৰ সপোন।", en: "When father rode his old bicycle piercing through the morning mist along the muddy village road, the ring of its bell was the hope of our home. Hidden in the scent of sweat on father's worn-out shirt were the dreams of my future." },
+        { as: "মই কলেজত পঢ়িবলৈ চহৰলৈ যোৱাৰ দিনা দেউতাই নিজৰ হাতৰ ঘড়ীটো বেচি মোক নতুন কিতাপ কিনি দিছিল। মই সুধিছিলোঁ—'দেউতা, তোমাৰ সময় কেনেকৈ চাবা?' দেউতাই মিচিকিয়াই কৈছিল—'মোৰ সময় এতিয়া তোৰ সফলতাৰ মাজতেই চলিব বোপাই।'", en: "On the day I left for the city to attend college, father sold his own wristwatch to buy me new books. I asked, 'Father, how will you check the time now?' Father smiled gently and said, 'My time will now run within your success, my son.'" },
+        { as: "আজি মই এজন প্ৰতিষ্ঠিত মানুহ, চোতালত নতুন গাড়ী আছে; কিন্তু বাৰাণ্ডাৰ চুকত পৰি থকা সেই পুৰণি চাইকেলখন চুলে আজিও দেউতাৰ হাতৰ উম অনুভৱ কৰোঁ। পিতৃৰ স্নেহ কেতিয়াও পুৰণি নহয়।", en: "Today I am a successful man with a new car in the courtyard; yet whenever I touch that old bicycle resting in the corner of the veranda, I still feel the warmth of father's hands. A father's affection never grows old." }
+      ]
+    },
+    {
+      id: "s2", category: "Romantic", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "বৰষুণৰ সন্ধিয়া আৰু এখিলা নীলা চিঠি", titleEn: "A Rainy Evening and a Blue Letter",
+      vipLevelReq: 0, likes: 68, comments: [],
+      vocab: ["অপেক্ষা (Waiting) — বাট চোৱা", "অনুভূতি (Feeling) — মনৰ ভাৱ"],
+      paragraphs: [
+        { as: "শাওণ মাহৰ আবেলি আকাশখন ক’লা ডাৱৰেৰে ভৰি পৰিছিল। কলেজৰ পুথিভঁৰালৰ খিৰিকীৰ কাষত বহি মই যেতিয়া ডায়েৰীখন মেলিছিলোঁ, তেতিয়াই তাই তিতি-বুৰি হাতত এখিলা নীলা কাগজ লৈ সোমাই আহিছিল।", en: "The August afternoon sky was filled with dark clouds. As I opened my diary sitting beside the college library window, she walked in drenched, holding a blue sheet of paper." },
+        { as: "তাই লাহেকৈ মোৰ টেবুলৰ ওপৰত কাগজখন থৈ ক’লে—'শব্দৰে ক’ব নোৱাৰা কথাবোৰ আজি বৰষুণৰ টোপালত লিখি আনিছোঁ।' সেই দিনটোৰ পাছৰ পৰা প্ৰতিজাক বৰষুণেই আমাৰ বাবে একোটা নতুন কবিতা হৈ পৰিল।", en: "She softly placed the paper on my table and said, 'The words I could not speak aloud, I have written today in raindrops.' From that day onward, every shower of rain became a new poem for us." }
+      ]
+    },
+    {
+      id: "s3", category: "Child", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "বুদ্ধিমান শহাপহু আৰু অহংকাৰী সিংহ", titleEn: "The Clever Rabbit and the Proud Lion",
+      vipLevelReq: 0, likes: 55, comments: [],
+      illustration: "🦁 🐇 🌊 — অৰণ্যৰ গভীৰ কুঁৱাৰ পাৰত বুদ্ধিমান শহাপহুটোৱে সিংহটোক তাৰ নিজৰেই প্ৰতিবিম্ব দেখুৱাইছে!",
+      moralAs: "বলতকৈ বুদ্ধি সদায় শ্ৰেষ্ঠ। অহংকাৰে মানুহক ধ্বংস কৰে।",
+      moralEn: "Intelligence is always greater than brute strength. Pride leads to downfall.",
+      quiz: { qAs: "শহাপহুটোৱে সিংহটোক ক’লৈ লৈ গৈছিল?", qEn: "Where did the rabbit take the lion?", optsAs: ["গভীৰ কুঁৱাৰ পাৰলৈ", "পৰ্বতৰ ওপৰলৈ", "নদীৰ সিপাৰলৈ"], optsEn: ["To a deep well", "To a mountain top", "Across the river"], ans: 0 },
+      paragraphs: [
+        { as: "বহুত দিনৰ আগতে এখন ঘন অৰণ্যত এটা বৰ অহংকাৰী সিংহ আছিল। সি সদায় অৰণ্যৰ সৰু জীৱ-জন্তুবোৰক ভয় দেখুৱাই আমনি কৰিছিল। এদিন এটা সৰু শহাপহুৱে সিংহটোক শিক্ষা দিবলৈ বুদ্ধি পাঙিলে।", en: "Long ago, in a dense forest, lived a very arrogant lion. He always frightened and troubled the smaller animals. One day, a little rabbit planned a clever trick to teach the lion a lesson." },
+        { as: "শহাপহুটোৱে সিংহটোক এটা গভীৰ কুঁৱাৰ ওচৰলৈ লৈ গৈ ক’লে—'মহাৰাজ, এই কুঁৱাৰ ভিতৰত আন এটা সিংহ লুকাই আছে!' সিংহটোৱে খঙত কুঁৱাত জুমি চালে আৰু পানীত নিজৰেই ছাঁ দেখি জঁপিয়াই পৰিল।", en: "The rabbit led the lion near a deep well and said, 'Your Majesty, another lion is hiding inside this well!' Angrily, the lion peered into the well, saw his own reflection in the water, and jumped in." }
+      ]
+    },
+    {
+      id: "s4", category: "Motivational", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "পৰাজয়ৰ পৰা শিখৰলৈ", titleEn: "From Defeat to the Summit",
+      vipLevelReq: 0, likes: 73, comments: [],
+      paragraphs: [{ as: "জীৱনত এবাৰ বিফল হ’লেই সকলো শেষ হৈ নাযায়। অন্ধকাৰ ৰাতি যিমানেই গভীৰ নহওক কিয়, পুৱাৰ বেলিটো ওলোৱাটো নিশ্চিত। যিসকলে নিজৰ ভুলৰ পৰা শিকে, তেওঁলোকেহে ইতিহাস ৰচে।", en: "Failing once in life does not mean everything is over. No matter how dark the night is, the morning sun is certain to rise. Only those who learn from their mistakes create history." }]
+    },
+    {
+      id: "s5", category: "Realistic", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "চহৰৰ আলিবাট আৰু গাঁৱৰ চোতাল", titleEn: "City Streets and Village Courtyards",
+      vipLevelReq: 0, likes: 39, comments: [],
+      paragraphs: [{ as: "চহৰৰ ওখ অট্টালিকাবোৰৰ মাজত মানুহৰ ভিৰ বহুত, কিন্তু মনৰ মিল বৰ কম। আনহাতে, গাঁৱৰ বাঁহৰ বেৰৰ ঘৰটোতো আলহী আহিলে এগিলাচ পানী আৰু এষাৰ মিঠা মাতেৰে হৃদয় জিনি লয়।", en: "Amid the tall buildings of the city, crowds are vast, yet emotional warmth is rare. On the other hand, even in a bamboo-walled village home, a guest is won over with a glass of water and kind words." }]
+    },
+    {
+      id: "s6", category: "VIP", author: "অমৰ জ্যোতি ডেকা (সোণ)",
+      titleAs: "👑 গোপন অধ্যায়: সোণালী সঁফুৰাৰ ৰহস্য", titleEn: "👑 Secret Chapter: Mystery of the Golden Casket",
+      vipLevelReq: 1, likes: 91, comments: [],
+      paragraphs: [{ as: "অভিনন্দন! আপুনি VIP স্তৰ অৰ্জন কৰি এই গোপন অধ্যায়টো আনলক কৰিছে। পুৰণি ৰাজবাৰীৰ মাটিৰ তলত লুকাই থকা সেই সোণালী সঁফুৰাটোত আছিল অসমৰ এক বিস্মৃত বীৰৰ আত্মকথা...", en: "Congratulations! You have unlocked this secret chapter by reaching VIP Level. Hidden beneath the soil of the old palace, that golden casket contained the autobiography of a forgotten hero of Assam..." }]
+    }
+  ];
+
+  const VIP_LEVELS = [
+    { lvl: 1, reqReads: 2, nameAs: "VIP স্তৰ ১: নৱ-পাঠক মুকুট", nameEn: "VIP Level 1: Novice Crown", rewardAs: "👑 গোপন VIP গল্প আনলক + ৫০ কইন", rewardEn: "👑 Secret VIP Story Unlocked + 50 Coins" },
+    { lvl: 2, reqReads: 3, nameAs: "VIP স্তৰ ২: ৰাজকীয় থীম", nameEn: "VIP Level 2: Royal Velvet Theme", rewardAs: "🎨 Royal Velvet থীম আনলক!", rewardEn: "🎨 Royal Velvet Theme Unlocked!" },
+    { lvl: 3, reqReads: 5, nameAs: "VIP স্তৰ ৩: অতিথি লেখক (৩ দিন)", nameEn: "VIP Level 3: Guest Writer (3 Days)", rewardAs: "✍️ ৩ দিনৰ বাবে নিজৰ লেখা দিয়াৰ সুযোগ!", rewardEn: "✍️ 3-Day Guest Writer Access!" },
+    { lvl: 4, reqReads: 8, nameAs: "VIP স্তৰ ৪: সাহিত্য ৰত্ন", nameEn: "VIP Level 4: Sahitya Ratna", rewardAs: "🏅 বিশেষ সোণালী বেজ + ১০০ কইন", rewardEn: "🏅 Golden Badge + 100 Coins" },
+    { lvl: 5, reqReads: 10, nameAs: "VIP স্তৰ ৫: অতিথি লেখক (৫ দিন) + চাৰ্টিফিকেট", nameEn: "VIP Level 5: Guest Writer (5 Days) + Certificate", rewardAs: "📜 ডিজিটেল চাৰ্টিফিকেট + ৫ দিন লেখকৰ সুযোগ", rewardEn: "📜 Digital Certificate + 5-Day Writer Pass" },
+    { lvl: 6, reqReads: 20, nameAs: "VIP স্তৰ ৬: কথা-শিল্পী", nameEn: "VIP Level 6: Kotha Shilpi", rewardAs: "💎 বিশেষ ৰিৱাৰ্ড পইণ্ট বৃদ্ধি", rewardEn: "💎 Bonus Reward Multiplier" },
+    { lvl: 7, reqReads: 35, nameAs: "VIP স্তৰ ৭: অসম গৌৰৱ পাঠক", nameEn: "VIP Level 7: Pride of Assam Reader", rewardAs: "🌟 বিশেষ স্বীকৃতি স্তৰ", rewardEn: "🌟 Special Recognition Tier" },
+    { lvl: 8, reqReads: 60, nameAs: "VIP স্তৰ ৮: অতিথি লেখক (১৫ দিন)", nameEn: "VIP Level 8: Guest Writer (15 Days)", rewardAs: "✍️ ১৫ দিনৰ বাবে নিজৰ লেখা দিয়াৰ সুযোগ!", rewardEn: "✍️ 15-Day Guest Writer Access!" },
+    { lvl: 9, reqReads: 80, nameAs: "VIP স্তৰ ৯: মহাৰাজ পাঠক", nameEn: "VIP Level 9: Maharaja Reader", rewardAs: "👑 সৰ্বোচ্চ সন্মানীয় বেজ", rewardEn: "👑 Supreme Honor Badge" },
+    { lvl: 10, reqReads: 100, nameAs: "VIP স্তৰ ১০: অমৰ কথা সম্ৰাট (২০ দিন)", nameEn: "VIP Level 10: Sovereign Writer (20 Days)", rewardAs: "🏆 ২০ দিনৰ বাবে লেখকৰ অধিকাৰ + ₹৫০০ ৱালেট মাইলষ্টোন!", rewardEn: "🏆 20-Day Writer Access + ₹500 Wallet Milestone!" }
+  ];
+    let state = JSON.parse(localStorage.getItem("asom_kotha_state")) || {
+    lang: "as", theme: "default", fontSize: 17, bilingual: false,
+    stories: DEFAULT_STORIES, readIds: [], bookmarks: [], lastStoryId: null,
+    coins: 0, guestPassExpiry: null, guestPassMilestone: 0,
+    liveNotice: "স্বাগতম! প্ৰতিটো গল্প সম্পূৰ্ণকৈ পঢ়ি ₹ ৰিৱাৰ্ড কইন অৰ্জন কৰক, ১০টা গোপন VIP লেভেল আনলক কৰক আৰু অতিথি লেখক হোৱাৰ সুযোগ লাভ কৰক।",
+    appVersion: "1.0"
+  };
+
+  function saveState() { localStorage.setItem("asom_kotha_state", JSON.stringify(state)); renderAll(); }
+
+  function initCloudSync() {
+    if (!firebaseReady || !db) return;
+    db.ref("app_meta").on("value", snap => {
+      const meta = snap.val(); if (!meta) return;
+      if (meta.liveNotice) state.liveNotice = meta.liveNotice;
+      if (meta.appVersion && meta.appVersion !== LOCAL_APP_VERSION) {
+        document.getElementById("remoteVerNum").textContent = "v" + meta.appVersion;
+        document.getElementById("updateAlertBanner").style.display = "block";
+      }
+      saveState();
+    });
+    db.ref("cloud_stories").on("value", snap => {
+      const data = snap.val(); if (!data) return;
+      const map = new Map();
+      DEFAULT_STORIES.forEach(s => map.set(s.id, s));
+      Object.values(data).forEach(s => map.set(s.id, s));
+      state.stories = Array.from(map.values());
+      saveState();
+    });
+    db.ref("social_interactions").on("value", snap => {
+      const social = snap.val(); if (!social) return;
+      state.stories.forEach(s => {
+        if (social[s.id]) {
+          if (typeof social[s.id].likes === "number") s.likes = social[s.id].likes;
+          if (social[s.id].comments) s.comments = Object.values(social[s.id].comments);
+        }
+      });
+      saveState();
+      if (currentStoryId) { const activeS = state.stories.find(x => x.id === currentStoryId); if (activeS) renderReaderContent(activeS); }
+    });
+  }
+
+  function toggleGlobalLang() { state.lang = state.lang === "as" ? "en" : "as"; saveState(); }
+  function applyTranslations() {
+    const dict = I18N[state.lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
+    document.getElementById("langBtn").textContent = state.lang === "as" ? "English" : "অসমীয়া";
+  }
+  function cycleTheme() {
+    const allowed = getCurrentVipLevel() >= 2 ? ["default", "theme-night", "theme-sepia", "theme-royal"] : ["default", "theme-night", "theme-sepia"];
+    state.theme = allowed[(allowed.indexOf(state.theme) + 1) % allowed.length]; saveState();
+  }
+  function changeFontSize(d) { state.fontSize = Math.min(24, Math.max(14, state.fontSize + d)); saveState(); }
+  function getCurrentVipLevel() { let lvl = 0; VIP_LEVELS.forEach(v => { if (state.readIds.length >= v.reqReads) lvl = v.lvl; }); return lvl; }
+  function checkAndGrantGuestPass() {
+    const c = state.readIds.length; let days = 0, m = 0;
+    if (c >= 100 && state.guestPassMilestone < 100) { days = 20; m = 100; }
+    else if (c >= 60 && state.guestPassMilestone < 60) { days = 15; m = 60; }
+    else if (c >= 10 && state.guestPassMilestone < 10) { days = 5; m = 10; }
+    else if (c >= 5 && state.guestPassMilestone < 5) { days = 3; m = 5; }
+    if (days > 0) {
+      state.guestPassMilestone = m; state.guestPassExpiry = Date.now() + days * 86400000;
+      alert(state.lang === "as" ? `🎉 অভিনন্দন! ${m}টা গল্প পঢ়ি ${days} দিনৰ বাবে অতিথি লেখকৰ সুযোগ লাভ কৰিছে!` : `🎉 Congrats! Unlocked ${days} days Guest Writer access!`);
+    }
+  }
+  function isGuestPassActive() { return state.guestPassExpiry && Date.now() < state.guestPassExpiry; }
+
+  let currentFilter = "ALL", currentStoryId = null;
+  function renderAll() {
+    applyTranslations();
+    document.body.className = state.theme === "default" ? "" : state.theme;
+    document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+    const rupeeVal = Math.min(500, Math.floor(state.coins / 2));
+    document.getElementById("topWallet").textContent = rupeeVal;
+    document.getElementById("walletRupee").textContent = rupeeVal;
+    document.getElementById("walletCoins").textContent = state.coins;
+    document.getElementById("readCount").textContent = state.readIds.length;
+    document.getElementById("authorNoticeText").textContent = state.liveNotice;
+    const q = QUOTES[new Date().getDate() % QUOTES.length];
+    document.getElementById("dailyQuoteText").textContent = state.lang === "as" ? q.as : q.en;
+    document.getElementById("continueBtn").style.display = state.lastStoryId ? "inline-block" : "none";
+
+    const gText = document.getElementById("guestStatusText"), gBtn = document.getElementById("openGuestWriteBtn"), gDetail = document.getElementById("guestPassDetail");
+    if (isGuestPassActive()) {
+      const remHrs = Math.ceil((state.guestPassExpiry - Date.now()) / 3600000);
+      const msg = state.lang === "as" ? `✅ অতিথি লেখকৰ সুযোগ সক্ৰিয়! বাকী সময়: ${Math.floor(remHrs/24)} দিন ${remHrs%24} ঘণ্টা।` : `✅ Guest Writer Pass ACTIVE! Left: ${Math.floor(remHrs/24)}d ${remHrs%24}h.`;
+      gText.textContent = msg; gDetail.textContent = msg; gBtn.style.display = "block";
+    } else {
+      const msg = state.lang === "as" ? "৫টা গল্প পঢ়িলে ৩ দিন, ১০টাত ৫ দিন, ৬০টাত ১৫ দিন আৰু ১০০টাত ২০ দিনৰ বাবে নিজৰ লেখা দিয়াৰ সুযোগ পাব!" : "Read 5 stories for 3 days, 10 for 5 days, 60 for 15 days, and 100 for 20 days of Guest Writer access!";
+      gText.textContent = msg; gDetail.textContent = msg; gBtn.style.display = "none";
+    }
+
+    document.getElementById("categoryGrid").innerHTML = CATEGORIES.map(c => {
+      const cnt = state.stories.filter(s => s.category === c.id).length;
+      return `<div class="cat-card" onclick="filterCategory('${c.id}')"><div class="cat-icon">${c.icon}</div><div><div class="cat-name">${state.lang === "as" ? c.as : c.en}</div><div class="cat-count">${cnt} ${state.lang === "as" ? "টা গল্প" : "Stories"}</div></div></div>`;
+    }).join("");
+    renderStoryList();
+
+    const curVip = getCurrentVipLevel();
+    document.getElementById("vipLevelsList").innerHTML = VIP_LEVELS.map(v => {
+      const unlocked = curVip >= v.lvl;
+      return `<div class="card" style="opacity:${unlocked?1:0.72}; border-left:4px solid ${unlocked?'var(--gold)':'var(--border)'};"><div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>${state.lang==="as"?v.nameAs:v.nameEn}</span><span>${unlocked?"🔓 UNLOCKED":"🔒 ???"}</span></div><div style="font-size:12px; color:var(--muted); margin-top:4px;">${unlocked?(state.lang==="as"?v.rewardAs:v.rewardEn):(state.lang==="as"?"গোপন পুৰস্কাৰ! স্তৰ অৰ্জন কৰিলে খোল খাব।":"Secret Reward! Unlocks at this VIP level.")}</div></div>`;
+    }).join("");
+
+    document.getElementById("certificateSection").innerHTML = state.readIds.length >= 5
+      ? `<div class="cert-card"><div style="font-size:12px; letter-spacing:2px; color:#8b1e24; font-weight:800;">ASOM KOTHA ROYAL ANTHOLOGY</div><h3 style="margin:8px 0; font-size:20px;">প্রশংসা পত্ৰ / CERTIFICATE</h3><p style="font-size:13px;">সফলতাৰে ${state.readIds.length}টা গল্প সম্পূৰ্ণ কৰা নিষ্ঠাৱান পাঠকক এই প্ৰমাণপত্ৰ আগবঢ়োৱা হ’ল।</p><div style="margin-top:14px; font-weight:800; color:#8b1e24;">✍️ অমৰ জ্যোতি ডেকা (সোণ)</div></div>`
+      : `<p style="font-size:13px; color:var(--muted);">${state.lang==="as"?"অন্ততঃ ৫টা গল্প পঢ়িলে আপোনাৰ ডিজিটেল চাৰ্টিফিকেট খোল খাব!":"Read at least 5 stories to unlock your signed Digital Certificate!"}</p>`;
+
+    const bmStories = state.stories.filter(s => state.bookmarks.includes(s.id));
+    document.getElementById("bookmarkList").innerHTML = bmStories.length ? bmStories.map(s => storyCardHTML(s)).join("") : `<p style="color:var(--muted); font-size:14px;">কোনো বুকমাৰ্ক কৰা গল্প নাই।</p>`;
+  }
+
+  function storyCardHTML(s) {
+    const isRead = state.readIds.includes(s.id), locked = (s.vipLevelReq || 0) > getCurrentVipLevel(), cmts = s.comments ? s.comments.length : 0;
+    return `<div class="story-item" onclick="openStory('${s.id}')"><div class="story-meta"><span class="tag ${s.category==='VIP'?'tag-vip':''}">${s.category}</span><span>${locked?"🔒 VIP "+s.vipLevelReq:(isRead?"✅ পঢ়া হ’ল":"🆕 নতুন")}</span></div><div class="story-title">${state.lang==="as"?s.titleAs:s.titleEn}</div><div class="story-excerpt">${state.lang==="as"?s.paragraphs[0].as:s.paragraphs[0].en}</div><div class="story-footer"><span>✍️ ${s.author}</span><span>❤️ ${s.likes||0} | 💬 ${cmts}</span></div></div>`;
+  }
+  function renderStoryList() { const list = currentFilter === "ALL" ? state.stories : state.stories.filter(s => s.category === currentFilter); document.getElementById("storyList").innerHTML = list.map(s => storyCardHTML(s)).join(""); }
+  function filterCategory(cat) { currentFilter = cat; document.getElementById("libraryHeading").textContent = cat === "ALL" ? I18N[state.lang].allStories : cat; switchTab("library"); }
+
+  function openStory(id) {
+    const s = state.stories.find(x => x.id === id); if (!s) return;
+    if ((s.vipLevelReq || 0) > getCurrentVipLevel()) return alert(state.lang === "as" ? `🔒 এইটো VIP স্তৰ ${s.vipLevelReq}-ৰ গোপন গল্প!` : `🔒 Secret VIP Level ${s.vipLevelReq} story!`);
+    currentStoryId = id; state.lastStoryId = id;
+    if (!state.readIds.includes(id)) { state.readIds.push(id); state.coins += 100; checkAndGrantGuestPass(); }
+    saveState(); renderReaderContent(s);
+    document.getElementById("reader-view").style.display = "block";
+    document.getElementById("reader-view").scrollTop = 0;
+  }
+
+  function renderReaderContent(s) {
+    document.getElementById("bmBtn").textContent = state.bookmarks.includes(s.id) ? "❤️" : "🔖";
+    const cmts = s.comments || [];
+    let html = `<div class="story-meta"><span class="tag">${s.category}</span><span>✍️ ${s.author}</span></div><h2 style="font-size:23px; margin:6px 0 14px; color:var(--primary);">${state.lang==="as"?s.titleAs:s.titleEn}</h2>`;
+    if (s.illustration) html += `<div class="child-art"><div style="font-size:32px; margin-bottom:6px;">🎨📖</div><strong>${s.illustration}</strong></div>`;
+    s.paragraphs.forEach((p, idx) => { html += `<div class="para-block" id="para-${idx}"><div>${state.lang==="as"?p.as:p.en}</div>${state.bilingual?`<div class="para-en">${state.lang==="as"?p.en:p.as}</div>`:""}</div>`; });
+    if (s.vocab && s.vocab.length) html += `<div class="card" style="background:var(--gold-light); margin-top:14px;"><div class="card-label"><span>📚 কঠিন শব্দৰ অৰ্থ</span></div><ul style="padding-left:18px; font-size:13px;">${s.vocab.map(v=>`<li>${v}</li>`).join("")}</ul></div>`;
+    if (s.moralAs) html += `<div class="card" style="border-left:4px solid var(--gold);"><div class="card-label"><span>🌟 আজিৰ নীতিশিক্ষা</span></div><p style="font-size:14px; font-weight:700;">${state.lang==="as"?s.moralAs:s.moralEn}</p></div>`;
+    if (s.quiz) {
+      const opts = state.lang === "as" ? s.quiz.optsAs : s.quiz.optsEn;
+      html += `<div class="quiz-box"><div class="card-label"><span>🎯 শিশু কুইজ (+50 Coins)</span></div><p style="font-weight:700; font-size:14px;">${state.lang==="as"?s.quiz.qAs:s.quiz.qEn}</p>${opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i},${s.quiz.ans})">${o}</button>`).join("")}</div>`;
+    }
+    html += `<div class="card" style="margin-top:20px;"><div style="display:flex; gap:10px; margin-bottom:12px;"><button class="btn-gold" style="flex:1;" onclick="onlineLike('${s.id}')">❤️ Like (${s.likes||0})</button><button class="icon-btn" style="flex:1;" onclick="shareStory('${s.id}')">📤 Share</button></div><div class="card-label"><span>💬 পঢ়ুৱৈৰ মতামত (Online Comments)</span></div><input type="text" id="cmtUser" placeholder="আপোনাৰ নাম..." /><input type="text" id="cmtText" placeholder="গল্পটো কেনেকুৱা লাগিল লিখক..." /><button class="icon-btn" style="width:100%;" onclick="onlineComment('${s.id}')">কমেণ্ট পঠিয়াওক (Online)</button><div style="margin-top:12px;">${cmts.map(c=>`<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;"><strong>${c.user}:</strong> ${c.text}</div>`).join("")}</div></div>`;
+    document.getElementById("readerContent").innerHTML = html;
+  }
+
+  function answerQuiz(chosen, correct) { if (chosen === correct) { state.coins += 50; saveState(); alert("🌟 শুদ্ধ উত্তৰ! +৫০ কইন লাভ কৰিছে!"); } else alert("আকৌ এবাৰ চেষ্টা কৰাচোন!"); }
+  function onlineLike(id) {
+    if (!navigator.onLine) return alert("⚠️ লাইক কৰিবলৈ ইণ্টাৰনেট অন কৰক।");
+    const s = state.stories.find(x => x.id === id); s.likes = (s.likes || 0) + 1;
+    if (firebaseReady && db) db.ref(`social_interactions/${id}/likes`).set(s.likes);
+    saveState(); renderReaderContent(s);
+  }
+  function onlineComment(id) {
+    if (!navigator.onLine) return alert("⚠️ কমেণ্ট কৰিবলৈ ইণ্টাৰনেট অন কৰক।");
+    const u = document.getElementById("cmtUser").value.trim() || "পাঠক", t = document.getElementById("cmtText").value.trim();
+    if (!t) return;
+    const s = state.stories.find(x => x.id === id); if (!s.comments) s.comments = [];
+    const newCmt = { user: u, text: t, time: Date.now() }; s.comments.unshift(newCmt);
+    if (firebaseReady && db) db.ref(`social_interactions/${id}/comments`).push(newCmt);
+    saveState(); renderReaderContent(s);
+  }
+  function toggleBilingual() { state.bilingual = !state.bilingual; saveState(); const s = state.stories.find(x => x.id === currentStoryId); if (s) renderReaderContent(s); }
+  function toggleBookmarkCurrent() {
+    if (!currentStoryId) return;
+    const i = state.bookmarks.indexOf(currentStoryId);
+    if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(currentStoryId);
+    saveState(); const s = state.stories.find(x => x.id === currentStoryId); if (s) renderReaderContent(s);
+  }
+  function continueLastStory() { if (state.lastStoryId) openStory(state.lastStoryId); }
+  function closeReader() { stopSpeech(); document.getElementById("reader-view").style.display = "none"; }
+  document.getElementById("reader-view").addEventListener("scroll", function() { const h = this.scrollHeight - this.clientHeight; document.getElementById("readProgress").style.width = (h > 0 ? (this.scrollTop / h) * 100 : 0) + "%"; });
+
+  let isSpeaking = false;
+  function toggleSpeech() {
+    if (!("speechSynthesis" in window)) return alert("স্পীকাৰ সুবিধা উপলব্ধ নহয়।");
+    if (isSpeaking) return stopSpeech();
+    const s = state.stories.find(x => x.id === currentStoryId); if (!s) return;
+    isSpeaking = true; document.getElementById("ttsPlayBtn").textContent = "⏸ পঢ়ি আছে...";
+    let idx = 0;
+    function next() {
+      if (!isSpeaking || idx >= s.paragraphs.length) return stopSpeech();
+      document.querySelectorAll(".para-block").forEach(el => el.classList.remove("para-active"));
+      const el = document.getElementById("para-" + idx);
+      if (el) { el.classList.add("para-active"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      const u = new SpeechSynthesisUtterance(state.lang === "as" ? s.paragraphs[idx].as : s.paragraphs[idx].en);
+      u.lang = state.lang === "as" ? "bn-IN" : "en-IN"; u.rate = parseFloat(document.getElementById("ttsSpeed").value);
+      u.onend = () => { idx++; next(); }; u.onerror = () => { idx++; next(); };
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+  function stopSpeech() { isSpeaking = false; if ("speechSynthesis" in window) window.speechSynthesis.cancel(); document.querySelectorAll(".para-block").forEach(el => el.classList.remove("para-active")); const b = document.getElementById("ttsPlayBtn"); if (b) b.textContent = "🔊 শুনক / Listen"; }
+  function shareStory(id) { const s = state.stories.find(x => x.id === id); const title = state.lang === "as" ? s.titleAs : s.titleEn; if (navigator.share) navigator.share({ title, text: `📖 "${title}" — অসম কথা (অমৰ জ্যোতি ডেকা / সোণ)` }); }
+  function shareQuote() { const t = document.getElementById("dailyQuoteText").textContent; if (navigator.share) navigator.share({ text: `✨ ${t}` }); }
+  function switchTab(tab) { document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active")); document.getElementById("tab-" + tab).classList.add("active"); document.getElementById("nav-" + tab).classList.add("active"); }
+  function openProfileModal() { document.getElementById("adminNoticeInput").value = state.liveNotice; document.getElementById("adminVersionInput").value = state.appVersion; document.getElementById("profileModal").style.display = "flex"; }
+  function closeModal(id) { document.getElementById(id).style.display = "none"; }
+  function verifyCreatorPin() { if (document.getElementById("creatorPinInput").value === "2005") { document.getElementById("pinGate").style.display = "none"; document.getElementById("creatorPanel").style.display = "block"; } else alert("❌ ভুল PIN!"); }
+  function saveLiveNotice() { const txt = document.getElementById("adminNoticeInput").value.trim(); if (!txt) return; state.liveNotice = txt; if (firebaseReady && db) db.ref("app_meta/liveNotice").set(txt); saveState(); alert("✅ লাইভ বাৰ্তা আপডেট হ’ল!"); }
+  function saveAppVersion() { const ver = document.getElementById("adminVersionInput").value.trim(); if (!ver) return; state.appVersion = ver; if (firebaseReady && db) db.ref("app_meta/appVersion").set(ver); saveState(); alert("✅ ভাৰ্চন " + ver + " চেভ হ’ল!"); }
+  function addCreatorStory() {
+    const cat = document.getElementById("newCat").value, tAs = document.getElementById("newTitleAs").value.trim(), tEn = document.getElementById("newTitleEn").value.trim() || tAs, bAs = document.getElementById("newBodyAs").value.trim(), bEn = document.getElementById("newBodyEn").value.trim() || bAs;
+    if (!tAs || !bAs) return alert("গল্পৰ নাম আৰু মূল অংশ লিখক।");
+    const asLines = bAs.split("\n").filter(Boolean), enLines = bEn.split("\n").filter(Boolean);
+    const newStory = { id: "c_" + Date.now(), category: cat, author: "অমৰ জ্যোতি ডেকা (সোণ)", titleAs: tAs, titleEn: tEn, vipLevelReq: cat === "VIP" ? 1 : 0, likes: 1, comments: [], paragraphs: asLines.map((line, i) => ({ as: line, en: enLines[i] || line })) };
+    state.stories.unshift(newStory); if (firebaseReady && db) db.ref(`cloud_stories/${newStory.id}`).set(newStory); saveState(); closeModal("profileModal"); alert("🎉 নতুন গল্প প্ৰকাশ হ’ল!");
+  }
+  function openGuestWriterModal() { if (isGuestPassActive()) document.getElementById("guestModal").style.display = "flex"; }
+  function submitGuestStory() {
+    if (!isGuestPassActive()) return alert("সময়সীমা শেষ হৈছে!");
+    const author = document.getElementById("guestAuthorName").value.trim() || "অতিথি লেখক", title = document.getElementById("guestStoryTitle").value.trim(), body = document.getElementById("guestStoryBody").value.trim();
+    if (!title || !body) return alert("শিৰোনাম আৰু লেখা সম্পূৰ্ণ কৰক।");
+    const newStory = { id: "g_" + Date.now(), category: "Readers", author: author + " (অতিথি লেখক)", titleAs: title, titleEn: title, vipLevelReq: 0, likes: 1, comments: [], paragraphs: body.split("\n").filter(Boolean).map(p => ({ as: p, en: p })) };
+    state.stories.unshift(newStory); if (firebaseReady && db) db.ref(`cloud_stories/${newStory.id}`).set(newStory); saveState(); closeModal("guestModal"); alert("🎉 লেখা প্ৰকাশ হ’ল!");
+  }
+  function updateNetworkUI() {
+    const el = document.getElementById("netStatus");
+    el.textContent = navigator.onLine
+      ? (state.lang === "as" ? "🟢 অনলাইন সংযোগ সক্ৰিয় (Cloud Sync, লাইক ও কমেণ্ট চলি আছে)" : "🟢 Online Connected (Cloud Sync, Likes & Comments active)")
+      : (state.lang === "as" ? "🟠 অফলাইন মোড (সকলো গল্প অফলাইনত পঢ়িব পাৰিব)" : "🟠 Offline Mode (All stories readable offline)");
+  }
+  window.addEventListener("online", updateNetworkUI); window.addEventListener("offline", updateNetworkUI);
+  initCloudSync(); updateNetworkUI(); renderAll();
+</script>
+</body>
+</html>

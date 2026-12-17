@@ -25,8 +25,8 @@ jobs:
       - name: Initialize Capacitor & Set App Icon
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
-          npx cap add android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets @capacitor/share@6 @capacitor-community/text-to-speech@6
+          
           IMG=$(find assets -maxdepth 1 \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | head -n 1)
           if [ -n "$IMG" ]; then
             EXT="${IMG##*.}"

@@ -22,11 +22,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Initialize Capacitor & Android Project
+      - name: Initialize Capacitor & Set App Icon
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap add android
+          IMG=$(find assets -maxdepth 1 \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | head -n 1)
+          if [ -n "$IMG" ]; then
+            EXT="${IMG##*.}"
+            cp "$IMG" "assets/logo.${EXT,,}"
+            npx @capacitor/assets generate --android --iconBackgroundColor '#8B1E24' --splashBackgroundColor '#8B1E24'
+          fi
           npx cap sync android
 
       - name: Build Debug APK
